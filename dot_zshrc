@@ -39,6 +39,9 @@ if [ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]; then
     source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
 fi
 
+# NEW
+source /Users/danielvallesteros/.rvm/scripts/rvm
+
 HISTSIZE=10000
 HISTFILESIZE=20000
 
@@ -74,6 +77,10 @@ if command -v kubectl &> /dev/null; then
     # Load the kubectl completion code for zsh[1] into the current shell
     source <(kubectl completion zsh)
 fi
+
+#python
+alias python='python3'
+alias pip='pip3'
 
 #nvimdiff
 alias nvimdiff="nvim -d"
@@ -134,3 +141,9 @@ fi
 
 # opencode
 export PATH=/Users/danielvallesteros/.opencode/bin:$PATH
+
+# Added by Antigravity
+export PATH="/Users/danielvallesteros/.antigravity/antigravity/bin:$PATH"
+export PATH="/Users/danielvallesteros/.docker/bin:$PATH"
+
+[[ -s "/Users/danielvallesteros/.gvm/scripts/gvm" ]] && source "/Users/danielvallesteros/.gvm/scripts/gvm"

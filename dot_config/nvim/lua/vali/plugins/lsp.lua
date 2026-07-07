@@ -242,6 +242,9 @@ return {
                 bashls = {
                     filetypes = { 'sh', 'zsh', },
                 },
+                ruby_ls = {
+                    filetypes = { 'rb', 'ruby'},
+                },
                 -- groovy = {
                 --     cmd = { vim.fn.stdpath('data') .. "/mason/packages/groovy-language-server/build/libs/groovy-language-server-all.jar" },
                 --     groovy = {

@@ -24,6 +24,11 @@ let
         nixd
 
         pyenv
+        nodejs_24
+        
+        virt-viewer
+        rclone
+        rvm
     ];
 in{
     # You can import other home-manager modules here
