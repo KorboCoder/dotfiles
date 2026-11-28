@@ -1,10 +1,7 @@
 --- @type LazyPluginSpec[] | LazyPluginSpec
 return {
-    -- for nice vim.ui.select and vim.ui.input
-    {
-        'stevearc/dressing.nvim',
-        opts = {},
-    },
+    -- vim.ui.input via snacks.input (vim.ui.select comes from snacks picker.ui_select)
+    { "folke/snacks.nvim", opts = { input = { enabled = true } } },
     -- fade background of unselected window
     {
         'tadaa/vimade',
@@ -153,7 +150,7 @@ return {
 							local language_servers = string.format("[%s]", unique_client_names)
 
 							if copilot_active then
-							    language_servers = language_servers .. "%#SLCopilot#" .. " " .. lvim.icons.git.Octoface .. "%*"
+							    language_servers = language_servers .. "%#SLCopilot#" .. " " .. "" .. "%*"
 							end
 
 							return language_servers
