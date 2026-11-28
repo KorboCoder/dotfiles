@@ -6,7 +6,6 @@ return {
         event = "VeryLazy",
         keys = {
             { "<leader>gs", "<cmd>Git<CR>",         desc = "Git Status" },
-            { "<leader>go", ":GBrowse<CR>",         desc = "Open in browser", mode = { "n", "v" } },
             { "<leader>gd", "<cmd>Gvdiffsplit<CR>", desc = "Git Diff" },
             -- { "<leader>gb", "<cmd>Git blame<CR>", desc = "Git Blame" },
             -- { "<leader>gp", "<cmd>G push<CR>",      desc = "Git Push" },
@@ -63,6 +62,7 @@ return {
                 map("n", "<leader>ghu", gs.undo_stage_hunk, "Undo Stage Hunk")
                 map("n", "<leader>ghR", gs.reset_buffer, "Reset Buffer")
                 map("n", "<leader>ghp", gs.preview_hunk, "Preview Hunk")
+                map("n", "<leader>gb", "<cmd>Gitsigns blame_line<CR>", "Git Blame") -- replaces blame.nvim
                 map("n", "<leader>ghb", function() gs.blame_line({ full = true }) end, "Blame Line")
                 map("n", "<leader>ghd", gs.diffthis, "Diff This")
                 map("n", "<leader>ghD", function() gs.diffthis("~") end, "Diff This ~")
@@ -73,99 +73,13 @@ return {
             end
         },
     },
-    -- open github with GBrowse
+    -- open the current file/selection in the browser (replaces rhubarb/fubitive :GBrowse)
     {
-        "tpope/vim-rhubarb"
-    },
-    -- add bitbucket support to fugitive
-    {
-        "tommcdo/vim-fubitive"
-    },
-    -- view blame
-    {
-        "FabijanZulj/blame.nvim",
-        keys  = {
-            { "<leader>gb", "<cmd>BlameToggle virtual<CR>", desc = "Git Blame" },
+        "folke/snacks.nvim",
+        keys = {
+            { "<leader>go", function() Snacks.gitbrowse() end, mode = { "n", "v" }, desc = "Open in browser" },
         },
-        config = function()
-            local blame = require("blame")
-            blame.setup({
-                date_format = "%d/%m/%y",
-                -- max_summary_width = 60,
-                -- commit-date-author-message
-                format_fn = function(line_porcelain, config, idx)
-                    local hash = string.sub(line_porcelain.hash, 0, 7)
-                    local line_with_hl = {}
-                    local is_commited = hash ~= "0000000"
-                    if is_commited then
-                        local summary
-                        local committer_mail
-                        if #line_porcelain.summary > config.max_summary_width then
-                            summary = string.sub(
-                                line_porcelain.summary,
-                                0,
-                                config.max_summary_width - 1
-                            )
-
-                            summary = string.match(summary, "^%s*(.-)%s*$") -- trim
-                            summary = summary .. "…"
-                        else
-                            summary = line_porcelain.summary
-                        end
-                        if #line_porcelain.committer_mail > 10 then
-                            committer_mail = string.sub(
-                                line_porcelain.committer_mail,
-                                0,
-                                10 - 1
-                            )
-                            committer_mail = string.match(committer_mail, "^%s*(.-)%s*$") -- trim
-                            committer_mail = committer_mail .. "…"
-                        else
-                            committer_mail = line_porcelain.committer_mail
-                        end
-                        line_with_hl = {
-                            idx = idx,
-                            values = {
-                                {
-                                    textValue = hash,
-                                    hl = hash,
-                                },
-                                {
-                                    textValue = os.date(
-                                        config.date_format,
-                                        line_porcelain.committer_time
-                                    ),
-                                    hl = "Comment",
-                                },
-                                {
-                                    textValue = committer_mail,
-                                    hl = "Comment",
-                                },
-                                {
-                                    textValue = summary,
-                                    hl = hash,
-                                },
-                            },
-                            format = "%s  %s",
-                        }
-                    else
-                        line_with_hl = {
-                            idx = idx,
-                            values = {
-                                {
-                                    textValue = "Not commited",
-                                    hl = "Comment",
-                                },
-                            },
-                            format = "%s",
-                        }
-                    end
-                    return line_with_hl
-                end 
-            })
-
-        end
-	},
+    },
 	{
 		"kdheepak/lazygit.nvim",
 		cmd = {
