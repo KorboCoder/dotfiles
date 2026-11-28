@@ -9,7 +9,6 @@ return {
             "nvim-lua/plenary.nvim",
             "nvim-treesitter/nvim-treesitter",
             {"nvim-neotest/neotest-jest",commit = "c211844" },
-            "antoinemadec/FixCursorHold.nvim",
             { "fredrikaverpil/neotest-golang", version = "2.9.*" }, -- Installation
             "andythigpen/nvim-coverage",
         },

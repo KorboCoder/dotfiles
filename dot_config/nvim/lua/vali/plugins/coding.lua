@@ -1,10 +1,5 @@
 --- @type LazyPluginSpec[] | LazyPluginSpec
 return {
-    -- toggle comments
-    {
-        "numToStr/Comment.nvim",
-        opts = {}
-    },
     {
         "folke/todo-comments.nvim",
         dependencies = { "nvim-lua/plenary.nvim" },
@@ -202,23 +197,6 @@ return {
             { "=p", "<Plug>(YankyPutAfterFilter)", desc = "Put after applying a filter" },
             { "=P", "<Plug>(YankyPutBeforeFilter)", desc = "Put before applying a filter" },
         },
-    },
-    -- work with regsiters easier
-    {
-        "tversteeg/registers.nvim",
-        cmd = "Registers",
-        opts = {
-            window = {
-                border = 'double',
-                transparency = 0
-            }
-        },
-        config = true,
-        keys = {
-            { "\"",    mode = { "n", "v" } },
-            { "<C-R>", mode = "i" }
-        },
-        name = "registers",
     },
     {
         'Wansmer/treesj',
