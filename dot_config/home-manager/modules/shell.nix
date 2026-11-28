@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 {
     home.packages = with pkgs; [
@@ -52,7 +52,9 @@
     # shell setup
     programs.zsh = {
         enable = true;
-        dotDir = ".config/zsh";
+        dotDir = "${config.xdg.configHome}/zsh";
+        # HM 26.05 moved the default to ${dotDir}/.zsh_history; keep the real history file.
+        history.path = "${config.home.homeDirectory}/.zsh_history";
         enableCompletion  = true;
         autosuggestion = {
             enable = true;
@@ -151,7 +153,6 @@ export FZF_DEFAULT_OPTS="--bind='ctrl-o:execute(code {})+abort' \
 --color=marker:#f4dbd6,fg+:#cad3f5,prompt:#c6a0f6,hl+:#ed8796"
         export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8,underline"
         export NIX_PREFIX="$HOME/.nix-profile"
-        export FPATH="$NIX_PREFIX/share/zsh-completions:$FPATH"
         export ZSH_AUTOSUGGEST_STRATEGY=(completion history)
         export XDG_CONFIG_HOME="$HOME/.config"
             [[ -f "$HOME/.zshrc" ]] && source "$HOME/.zshrc"
