@@ -247,37 +247,6 @@ return {
 
         }
     },
-    {
-        "SmiteshP/nvim-navic",
-        enabled = false,
-        lazy = true,
-        init = function()
-            vim.g.navic_silence = true
-        end,
-        opts = function()
-            return {
-                lsp = {
-                    auto_attach = true
-                },
-                separator = " ",
-                highlight = true,
-                depth_limit = 5,
-            }
-        end
-    },
-    {
-        "utilyre/barbecue.nvim",
-        enabled = false,
-        name = "barbecue",
-        version = "*",
-        dependencies = {
-            "SmiteshP/nvim-navic",
-            "nvim-tree/nvim-web-devicons", -- optional dependency
-        },
-        opts = {
-            show_dirname = false,
-        },
-    },
     -- nice icons
     {
         "nvim-tree/nvim-web-devicons"
@@ -500,20 +469,6 @@ return {
             { 'gz', ':ZenMode<CR>', desc = "Zen Mode" }
         }
     },
-    -- animated ui
-    {
-        enabled = false,
-        'echasnovski/mini.animate',
-        version = '*',
-        config = true
-    },
-    {
-        "tris203/precognition.nvim",
-        enabled=false,
-        keys = {
-            { "<leader>P", function() require("precognition").peek() end, desc = "Precognition Peek" }
-        }
-    },
     -- make virt column thin
 
     { "lukas-reineke/virt-column.nvim", 
@@ -531,20 +486,6 @@ return {
     --colorizer
     {
         "norcalli/nvim-colorizer.lua",
-    },
-    {
-        enabled = false,
-        "sphamba/smear-cursor.nvim",
-        opts = {                                -- Default  Range
-            stiffness = 0.8,                      -- 0.6      [0, 1]
-            trailing_stiffness = 0.5,             -- 0.4      [0, 1]
-            stiffness_insert_mode = 0.6,          -- 0.4      [0, 1]
-            trailing_stiffness_insert_mode = 0.6, -- 0.4      [0, 1]
-            distance_stop_animating = 0.5,        -- 0.1      > 0
-            legacy_computing_symbols_support = true,
-
-            transparent_bg_fallback_color = "#303030",
-        },
     },
     {
         "rachartier/tiny-glimmer.nvim",
