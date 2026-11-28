@@ -13,7 +13,7 @@ return {
         build = "cd app && npm install",
         ft = "markdown",
         lazy = true,
-        keys = { { "gm", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown Preview" } },
+        keys = { { "gm", "<cmd>MarkdownPreviewToggle<cr>", ft = "markdown", desc = "Markdown Preview" } },
         config = function()
             vim.g.mkdp_auto_close = true
             vim.g.mkdp_open_to_the_world = false
