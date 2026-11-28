@@ -251,3 +251,44 @@ A regression stops Phase B. The rollback for each step is listed with it.
 - [ ] **B4:** `nvim --headless "+Lazy! clean" +qa`, then commit `lazy-lock.json` (`cleanup(B4): prune lockfile`). Expected: `compare` shows 0 regressions.
 - [ ] **B5** (only if checked): follow the spec. Ask once per directory before each `rm -rf`. Before removing anything, confirm `tool.node/python3/go/ruby` resolve under `~/.local/share/mise`.
 - [ ] **Finish:** re-take the baseline (`scripts/check-stability.sh baseline`) so future work starts from the cleaned state. Ask the user before `git push`.
+
+---
+
+## Added during execution (2026-11-28)
+
+These tasks came out of reviews. The controller's rulings are in the ledger.
+
+### Task L1: migrate the lazygit config — Wave 2
+
+**Why:** H0 moved lazygit from 0.53.0 to 0.66.3, and 0.66 rewrites `config.yml` on first launch (`git.paging` → `git.diffRenderers`, plus some reformatting). Every `chezmoi apply` would undo that and lazygit would redo it.
+**Files:** `dot_config/lazygit/config.yml` only.
+
+- [ ] **Step 1:** Get the new lazygit binary from the merged generation: `nix build --no-link --print-out-paths path:./dot_config/home-manager#homeConfigurations.$USER.activationPackage` gives `<out>`, and the binary is `<out>/home-path/bin/lazygit`.
+- [ ] **Step 2:** Make a sandbox: a temp dir with `XDG_CONFIG_HOME=$T/cfg` holding a copy of the repo `config.yml` at `$T/cfg/lazygit/config.yml`. Inside a throwaway git repo, run lazygit 0.66.3 under a pty, `script` style, and quit it. Then diff the migrated file against the original.
+- [ ] **Step 3:** Rewrite the repo `config.yml` into the new schema, with the same settings and meaning. Keep the user's comments. Use the migrated keys, not a byte copy, when the migration loses comments.
+- [ ] **Step 4: Verify.** Running lazygit 0.66.3 on the new repo config must leave the file **byte-identical** (no migration happens). Also run `scripts/check-stability.sh --no-hm compare`: 0 regressions.
+- [ ] **Step 5:** Commit `cleanup(L1): migrate lazygit config to 0.66 schema`.
+
+### Task H4: shell.nix tidy-ups — Wave 2, after I1
+
+**Why:**
+- H1a's premise was wrong. `$NIX_PREFIX/share/zsh-completions` never existed; nixpkgs puts zsh-completions in `share/zsh/site-functions`, which HM already adds to `fpath`.
+- HM 26.05 deprecates a relative `programs.zsh.dotDir`.
+
+**Files:** `dot_config/home-manager/modules/shell.nix`, and also `dot_config/home-manager/home.nix` lines 46-47 (dead commented-out imports) as long as H2 has merged first.
+
+- [ ] Delete the `export FPATH="$NIX_PREFIX/share/zsh-completions:$FPATH"` line from `initContent`. Keep `NIX_PREFIX`, since p10k sourcing uses it.
+- [ ] Change `dotDir = ".config/zsh";` to `dotDir = "${config.xdg.configHome}/zsh";`, adding `config` to the module's arguments. Check that the built `.zshenv` still exports `ZDOTDIR=$HOME/.config/zsh`, or the same absolute path, and that the build log no longer has the dotDir `trace: warning`.
+- [ ] Verify: run `scripts/check-stability.sh compare` (HM): 0 regressions, `zsh.fpath` PASS. Build `vali` too.
+- [ ] Commit `cleanup(H4): drop dead FPATH line, absolute zsh dotDir`.
+
+### Z2 additions
+
+`dot_zshrc` also loses the `WEZTERM_EXECUTABLE` block (wezterm isn't installed; C1 removed its config) and the stale `# Fix starship load wrapping issue` comment. Keep the `LC_ALL` export under it.
+
+### Spec corrections found during execution
+
+- **N2d dropped:** `Snacks.picker.yanky` doesn't exist.
+- **H1a was a no-op:** handled by H4.
+- **ts-comments was actually enabled:** a duplicate `enabled` key.
+- **New optional item Y1** (unchecked): migrate `dot_config/yazi` to the yazi 26 schema, then re-pin `nixpkgs-unstable`.
