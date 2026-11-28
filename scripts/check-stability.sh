@@ -256,7 +256,11 @@ if missing == 0 then emit("PASS", "nvim.requires", #mods .. " required modules r
 emit("METRIC", "nvim.startup_errors", tostring(math.max(startup_errs, 0)))
 done()
 EOF
-  local cfg_home="$SOURCE/dot_config"
+  # Point nvim at the source config through a symlink in a temp XDG dir, so
+  # plugins that write under XDG_CONFIG_HOME (copilot) can't drop files in the repo.
+  local cfg_home="$TMP/xdg"
+  mkdir -p "$cfg_home"
+  ln -s "$SOURCE/dot_config/nvim" "$cfg_home/nvim"
   STAB_OUT="$TMP/nvim.txt" XDG_CONFIG_HOME="$cfg_home" with_timeout 180 \
     nvim --headless --cmd "luafile $TMP/hook.lua" -c "luafile $TMP/check.lua" >"$TMP/nvim.log" 2>&1
   if [ -s "$TMP/nvim.txt" ]; then
