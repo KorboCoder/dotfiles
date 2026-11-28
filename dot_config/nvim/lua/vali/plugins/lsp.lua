@@ -7,8 +7,6 @@ return {
         dependencies = { 
             'rafamadriz/friendly-snippets',
             'onsails/lspkind.nvim',
-            'simrat39/rust-tools.nvim',
-            "Hoffs/omnisharp-extended-lsp.nvim",
             {
                 'L3MON4D3/LuaSnip',
                 version = 'v2.*',
@@ -282,36 +280,6 @@ return {
                     },
                 },
             }
-
-            -- Rust tools setup from your old config
-            -- local rust_opts = {
-            --     tools = {
-            --         runnables = {
-            --             use_telescope = true,
-            --         },
-            --         inlay_hints = {
-            --             auto = true,
-            --             show_parameter_hints = false,
-            --             parameter_hints_prefix = "",
-            --             other_hints_prefix = "",
-            --         },
-            --     },
-            --     server = {
-            --         on_attach = on_attach,
-            --         capabilities = capabilities,
-            --         settings = {
-            --             ["rust-analyzer"] = {
-            --                 checkOnSave = {
-            --                     command = "clippy",
-            --                 },
-            --                 cargo = {
-            --                     allfeatures = true
-            --                 }
-            --             },
-            --         },
-            --     },
-            -- }
-            -- require("rust-tools").setup(rust_opts)
 
             -- Mason LSP setup
             local mason_lspconfig = require('mason-lspconfig')
