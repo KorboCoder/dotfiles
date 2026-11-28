@@ -21,7 +21,6 @@
         bat-extras.core
 
         # migrate settings from neofetch to fastfetch
-        neofetch
         fastfetch
 
         fzf
