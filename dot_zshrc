@@ -39,14 +39,7 @@ if [ -f "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh" ]; then
     source "$HOME/.nix-profile/etc/profile.d/hm-session-vars.sh"
 fi
 
-# NEW
-source /Users/danielvallesteros/.rvm/scripts/rvm
-
 HISTSIZE=10000
-HISTFILESIZE=20000
-
-# compdef init
-autoload -U compinit && compinit -u
 
 # jujutsu completion
 source <(jj util completion zsh)
@@ -54,13 +47,6 @@ source <(jj util completion zsh)
 
 # Fix starship load wrapping issue
 export LC_ALL=en_US.UTF-8
-
-export NVM_DIR="$HOME/.nvm"
-  [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
- # [ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
-
-# set java jdk to homebrew installation
-# export JAVA_HOME=/opt/homebrew/opt/openjdk/
 
 # colors
 export CLICOLOR=1
@@ -77,10 +63,6 @@ if command -v kubectl &> /dev/null; then
     # Load the kubectl completion code for zsh[1] into the current shell
     source <(kubectl completion zsh)
 fi
-
-#python
-#alias python='python3'
-#alias pip='pip3'
 
 #nvimdiff
 alias nvimdiff="nvim -d"
@@ -100,9 +82,6 @@ alias scratch="nvim ~/scratch.md"
 
 
 
-# set ctype locale to C
-export LC_CTYPE="C"
-
 # fix to iterm nav hotkeys
 bindkey "\e\e[D" backward-word
 bindkey "\e\e[C" forward-word
@@ -119,16 +98,6 @@ function get-millis(){
 }
 
 
-if command -v goenv &> /dev/null; then
-    # golang
-    export GOENV_ROOT="$HOME/.goenv"
-    export PATH="$GOENV_ROOT/bin:$PATH"
-    eval "$(goenv init -)"
-    export PATH="$GOROOT/bin:$PATH"
-    export PATH="$PATH:$GOPATH/bin"
-    export GOBIN="$GOENV_ROOT/bin"
-fi
-
 # setup visaul and editor
 if command -v nvim &> /dev/null; then
     export EDITOR=nvim
@@ -137,8 +106,6 @@ fi
 if command -v bat &> /dev/null; then
     export VISUAL=nvim
 fi
-
-[[ -s "/Users/vali/.gvm/scripts/gvm" ]] && source "/Users/vali/.gvm/scripts/gvm"
 
 # zprof
 
