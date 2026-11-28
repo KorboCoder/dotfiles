@@ -111,7 +111,7 @@ render_zsh() {
   return 1
 }
 
-zsh_i() { ZDOTDIR="$ZD" with_timeout 30 zsh -i -c "$1" 2>/dev/null; }
+zsh_i() { XDG_CACHE_HOME="$TMP/cache" ZDOTDIR="$ZD" with_timeout 30 zsh -i -c "$1" 2>/dev/null; }
 
 check_zsh() {
   render_zsh || return
@@ -120,10 +120,10 @@ check_zsh() {
   # warnings show up. Sandboxed agents may get no tty from `script`; then fall
   # back to plain stderr and drop the noise that only a missing tty causes.
   local errs mode=tty
-  ZDOTDIR="$ZD" with_timeout 30 script -q "$TMP/tty.log" zsh -i -c 'cd /tmp; exit' >/dev/null 2>&1
+  XDG_CACHE_HOME="$TMP/cache" ZDOTDIR="$ZD" with_timeout 30 script -q "$TMP/tty.log" zsh -i -c 'cd /tmp; exit' >/dev/null 2>&1
   if [ ! -s "$TMP/tty.log" ]; then
     mode=no-tty
-    ZDOTDIR="$ZD" with_timeout 30 zsh -i -c 'cd /tmp; exit' >/dev/null 2>"$TMP/tty.log"
+    XDG_CACHE_HOME="$TMP/cache" ZDOTDIR="$ZD" with_timeout 30 zsh -i -c 'cd /tmp; exit' >/dev/null 2>"$TMP/tty.log"
   fi
   errs=$(perl -pe 's/\e\[[0-9;?]*[a-zA-Z]//g; s/\r//g' "$TMP/tty.log" \
     | grep -iE 'command not found|no such file|parse error|bad (pattern|substitution)|permission denied|not found:|warning|error' \
@@ -136,7 +136,7 @@ check_zsh() {
 
   local samples="" t0
   for _ in 1 2 3 4 5; do
-    t0=$(now_ms); ZDOTDIR="$ZD" with_timeout 30 zsh -i -c exit >/dev/null 2>&1
+    t0=$(now_ms); XDG_CACHE_HOME="$TMP/cache" ZDOTDIR="$ZD" with_timeout 30 zsh -i -c exit >/dev/null 2>&1
     samples="$samples $(( $(now_ms) - t0 ))"
   done
   res METRIC zsh.startup_ms "$(printf '%s\n' $samples | sort -n | sed -n 3p)"
