@@ -141,10 +141,12 @@ check_zsh() {
   done
   res METRIC zsh.startup_ms "$(printf '%s\n' $samples | sort -n | sed -n 3p)"
 
-  if zsh_i 'print -r -- $FPATH' | grep -q "$HOME/.nix-profile/share/zsh-completions"; then
-    res PASS zsh.fpath "nix zsh-completions on FPATH"
+  # _golang ships in nixpkgs zsh-completions; finding it on $fpath proves the
+  # nix completions dir is wired up (a string match on FPATH proved nothing).
+  if zsh_i 'print -l -- $^fpath/_golang(N)' | grep -q '/_golang$'; then
+    res PASS zsh.fpath "nix zsh-completions resolvable on fpath"
   else
-    res FAIL zsh.fpath "\$HOME/.nix-profile/share/zsh-completions missing from FPATH"
+    res FAIL zsh.fpath "_golang (nix zsh-completions) not found on fpath"
   fi
 
   local c comps
