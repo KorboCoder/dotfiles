@@ -159,6 +159,13 @@ check_zsh() {
   # unless ~/.kube itself changed.
   res PASS zsh.kubeconfig "$(zsh_i 'print -r -- @@K $KUBECONFIG' | grep '^@@K' | shasum | cut -c1-12)"
 
+  # HISTFILE must point at the existing history; a moved default (HM 26.05
+  # changed it) would silently start an empty history.
+  local hist
+  hist=$(zsh_i 'print -r -- @@H $HISTFILE' | grep '^@@H' | cut -d' ' -f2-)
+  if [ -n "$hist" ] && [ -s "$hist" ]; then res PASS zsh.histfile "$hist"
+  else res FAIL zsh.histfile "HISTFILE=${hist:-unset} missing or empty"; fi
+
   local a f name path
   zsh_i "for a in $REQUIRED_ALIASES; do (( \$+aliases[\$a] )) && print @@A \$a ok || print @@A \$a missing; done
          for f in $REQUIRED_FUNCTIONS; do (( \$+functions[\$f] )) && print @@F \$f ok || print @@F \$f missing; done" \
