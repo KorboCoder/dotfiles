@@ -4,6 +4,12 @@
 --- @type LazyPluginSpec[] | LazyPluginSpec
 return {
     {
+        -- pinned to 0.1.x for yaml-companion; fzf-native sorter comes from the dropbar dependency
+        "nvim-telescope/telescope.nvim",
+        tag = "0.1.8",
+        config = function() pcall(require("telescope").load_extension, "fzf") end,
+    },
+    {
         "folke/snacks.nvim",
         keys = {
             { "<leader>f<tab>", function() Snacks.picker.pickers() end,      desc = "Pickers" },

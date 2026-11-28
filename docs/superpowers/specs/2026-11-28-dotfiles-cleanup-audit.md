@@ -93,7 +93,7 @@ Stability is measured by `scripts/check-stability.sh` (see the plan). The baseli
 - [x] **H1b** Remove the packages that `programs.zsh` already provides or that are never loaded: `zsh-autosuggestions`, `zsh-syntax-highlighting` and `zsh-autocomplete` (it conflicts with fzf-tab and is never sourced).
 - [x] **H1c** Remove `docker` from `modules/docker.nix`. OrbStack provides the docker CLI and compose (`/usr/local/bin/docker`). Keep `lazydocker`.
 - [ ] **H1d** Remove `neofetch` (you've moved to fastfetch).
-- [x] **H2a** Add a `modules/cli.nix` with the brew formulae being migrated: `gh shellcheck gnupg coreutils-prefixed opentofu csvlens exercism zig lua5_4 pipx ansible kubectx kubectl kubebuilder` (`coreutils-prefixed`, not `coreutils`, which would shadow macOS `ls`/`cat`; `lua5_4`, not `lua`, which is 5.2 in nixpkgs). Import it from `home.nix`.
+- [x] **H2a** Add a `modules/cli.nix` with the brew formulae being migrated: `gh shellcheck gnupg coreutils-prefixed opentofu csvlens exercism zig lua5_4 pipx kubectx kubectl kubebuilder` (`coreutils-prefixed`, not `coreutils`, which would shadow macOS `ls`/`cat`; `lua5_4`, not `lua`, which is 5.2 in nixpkgs). Import it from `home.nix`.
 - [x] **H2b** Add `sketchybar` to `modules/macos.nix`, next to yabai/skhd.
 - [ ] **H2c** Add `crush` and `gemini-cli` from `pkgs-unstable`.
 - [ ] **H3** **D1 — version managers → mise:** add `programs.mise` (zsh integration on) with a declared global toolset for node 22, python 3.13, go 1.26, ruby 3.4 and lua. Remove `pyenv` and `fnm` from `home.packages`. Pairs with Z2b and B5.
@@ -108,7 +108,7 @@ Stability is measured by `scripts/check-stability.sh` (see the plan). The baseli
 
 - [x] **B1** Merge to `main`, then `chezmoi diff` (show it to the user), `chezmoi apply` and `chezmoi verify`.
 - [x] **B2** `home-manager switch --flake ~/.config/home-manager#$USER`.
-- [x] **B3a** `brew uninstall` the formulae now provided by nix (H2a/H2b): `gh shellcheck gnupg coreutils opentofu csvlens exercism zig lua pipx ansible kubectx kubernetes-cli kubebuilder sketchybar`.
+- [x] **B3a** `brew uninstall` the formulae now provided by nix (H2a/H2b): `gh shellcheck gnupg coreutils opentofu csvlens exercism zig lua pipx ansible kubectx kubernetes-cli kubebuilder sketchybar` (ansible stays on brew: nixpkgs only has ansible-core). After uninstalling, run `gpgconf --kill all` so no brew-2.5 gpg-agent/keyboxd keeps running.
 - [x] **B3b** `brew uninstall` the redundant/unused ones: `rust` (nix `cargo` stays; rustup is optional), `docker-compose`, `omnisharp`, `thefuck`, `tmux-fingers` (commented out in `tmux.conf`), and the cask `google-cloud-sdk` (old name of `gcloud-cli`, keep `gcloud-cli`). Then untap the taps that are now unused (`omnisharp/omnisharp-roslyn`, `morantron/tmux-fingers`, `felixkratz/formulae`) and run `brew autoremove`.
 - [ ] **B3c** `brew uninstall` the build tools you asked for directly: `cmake automake autoconf libtool gcc bear pkgconf zlib libyaml lz4 openssl@3`. Use `nix develop` shells per project instead.
 - [x] **B4** `nvim --headless "+Lazy! clean" +qa` to delete the plugin dirs of removed specs. Commit the `lazy-lock.json` that results.

@@ -43,9 +43,6 @@ in{
         ./modules/jj.nix
         ./modules/macos.nix
         ./modules/shell.nix
-
-        # ./zsh-autocomplete.nix
-        # ./zsh-autosuggestions.nix
     ];
 
 
