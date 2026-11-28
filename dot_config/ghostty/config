@@ -44,11 +44,11 @@
 #
 # For feference, config file in project repo: https://github.com/ghostty-org/ghostty/blob/main/src/config/Config.zig
 theme = "Catppuccin Macchiato"
-background-image="~/.config/assets/power_wallpaper5.png"
-background-image-opacity=0.05
-background-image-position = center-right
-background-image-fit = cover
-keybind = global:cmd+\=toggle_quick_terminal
+#background-image="~/.config/assets/power_wallpaper5.png"
+#background-image-opacity=0.05
+#background-image-position = center-right
+#background-image-fit = cover
+#keybind = global:cmd+\=toggle_quick_terminal
 quick-terminal-position = center
 quick-terminal-size = 100%,100%
 quick-terminal-keyboard-interactivity = exclusive

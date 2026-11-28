@@ -3,14 +3,14 @@ return {
     {
 
         "nvim-neotest/neotest",
-        version = "5.11.*",
+        version = "5.20.*",
         dependencies = {
             "nvim-neotest/nvim-nio",
             "nvim-lua/plenary.nvim",
             "nvim-treesitter/nvim-treesitter",
             {"nvim-neotest/neotest-jest",commit = "c211844" },
             "antoinemadec/FixCursorHold.nvim",
-            { "fredrikaverpil/neotest-golang", version = "1.14.*" }, -- Installation
+            { "fredrikaverpil/neotest-golang", version = "2.9.*" }, -- Installation
             "andythigpen/nvim-coverage",
         },
         config = function()
@@ -30,7 +30,7 @@ return {
                             "-v",
                             "-race",
                             "-count=1",
-                            "-coverprofile=" .. vim.fn.getcwd() .. "/coverage.out",
+                            -- "-coverprofile=" .. vim.fn.getcwd() .. "/coverage.out",
                         },
                     }),
                 },

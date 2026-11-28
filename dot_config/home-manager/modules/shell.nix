@@ -19,7 +19,6 @@
         btop
         bat
         bat-extras.core
-        gnused
 
         # migrate settings from neofetch to fastfetch
         neofetch

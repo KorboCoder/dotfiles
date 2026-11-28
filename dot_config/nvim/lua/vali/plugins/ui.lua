@@ -119,7 +119,7 @@ return {
                     -- Yoinked from:  https://github.com/LunarVim/LunarVim/blob/420817e617dcc05fa110b59f3e7af64096d3f2ea/lua/lvim/core/lualine/components.lua
                     -- for knowing which language server is attached
 						function()
-							local buf_clients = vim.lsp.get_active_clients { bufnr = 0 }
+							local buf_clients = vim.lsp.get_clients { bufnr = 0 }
 							if #buf_clients == 0 then
 								return "LSP Inactive"
 							end
@@ -211,7 +211,7 @@ return {
             'nvim-telescope/telescope-fzf-native.nvim'
         },
         opts = {
-            general = {
+            bar = {
                 ---@type boolean|fun(buf: integer, win: integer, info: table?): boolean
                 enable = function(buf, win, _)
                     return vim.fn.win_gettype(win) == ''

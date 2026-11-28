@@ -44,6 +44,13 @@ return {
             -- floaterm = {   -- position
             --     posititon = 'right', -- one of {`top`, `bottom`, `left`, `right`, `center`, `auto`}
             -- },
+            -- go.nvim's own textobjects integration (go/ts/textobjects.lua)
+            -- calls the removed `nvim-treesitter.configs` API and errors on
+            -- every Go buffer with nvim-treesitter's `main` branch (0.12+).
+            -- Disabled -- it's redundant anyway, the same af/if/ac/ic
+            -- textobjects are already set up directly via
+            -- nvim-treesitter-textobjects in lua/vali/remap.lua.
+            textobjects = false,
             dap_debug = false,
             -- dap_debug_ui = { enabled = false },
             dap_debug_gui = false,

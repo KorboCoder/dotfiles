@@ -2,13 +2,13 @@ self: super:
 let
   # First override the unwrapped neovim
   neovim-unwrapped-custom = super.neovim-unwrapped.overrideAttrs (oldAttrs: {
-    version = "0.11.4";
+    version = "0.12.4";
     src = super.fetchFromGitHub {
       owner = "neovim";
       repo = "neovim";
-      rev = "v0.11.4";
+      rev = "v0.12.4";
       # get new hash via `nix-shell -p nix-prefetch-github --run "nix-prefetch-github neovim neovim --rev v0.11.4"`
-      hash = "sha256-IpMHxIDpldg4FXiXPEY2E51DfO/Z5XieKdtesLna9Xw=";
+      hash = "sha256-KSLFsrnoEOV712cnUtA8s4EoISp+ON36jslKxSvDthQ=";
     };
   });
 in

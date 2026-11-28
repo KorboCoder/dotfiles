@@ -28,7 +28,6 @@ let
         
         virt-viewer
         rclone
-        rvm
     ];
 in{
     # You can import other home-manager modules here

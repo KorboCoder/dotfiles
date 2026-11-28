@@ -79,8 +79,8 @@ if command -v kubectl &> /dev/null; then
 fi
 
 #python
-alias python='python3'
-alias pip='pip3'
+#alias python='python3'
+#alias pip='pip3'
 
 #nvimdiff
 alias nvimdiff="nvim -d"
@@ -110,6 +110,9 @@ bindkey "\e\e[C" forward-word
 
 #krew setup
 export PATH="${PATH}:${HOME}/.krew/bin"
+
+#asdf setup
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
 
 function get-millis(){
   date +%s000
@@ -147,3 +150,4 @@ export PATH="/Users/danielvallesteros/.antigravity/antigravity/bin:$PATH"
 export PATH="/Users/danielvallesteros/.docker/bin:$PATH"
 
 [[ -s "/Users/danielvallesteros/.gvm/scripts/gvm" ]] && source "/Users/danielvallesteros/.gvm/scripts/gvm"
+export KUBECONFIG=$(find ~/.kube \( -name '*.yaml' -o -name '*.yml' \) -print0 | xargs -0 echo | tr ' ' ':')
