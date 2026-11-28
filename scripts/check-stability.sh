@@ -127,7 +127,7 @@ check_zsh() {
   fi
   errs=$(perl -pe 's/\e\[[0-9;?]*[a-zA-Z]//g; s/\r//g' "$TMP/tty.log" \
     | grep -iE 'command not found|no such file|parse error|bad (pattern|substitution)|permission denied|not found:|warning|error' \
-    | grep -vE "can't change option: monitor|gitstatus failed to initialize" | sort -u)
+    | grep -vE "can't change option: monitor|gitstatus failed to initialize|for extra diagnostics on error|GITSTATUS_LOG_LEVEL" | sort -u)
   if [ -z "$errs" ]; then
     res PASS zsh.stderr_clean "no errors or warnings at startup ($mode)"
   else
