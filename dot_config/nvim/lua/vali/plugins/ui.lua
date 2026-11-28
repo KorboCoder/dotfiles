@@ -1,7 +1,5 @@
 --- @type LazyPluginSpec[] | LazyPluginSpec
 return {
-    -- vim.ui.input via snacks.input (vim.ui.select comes from snacks picker.ui_select)
-    { "folke/snacks.nvim", opts = { input = { enabled = true } } },
     -- fade background of unselected window
     {
         'tadaa/vimade',
