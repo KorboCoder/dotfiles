@@ -30,6 +30,7 @@ OUT="$TMP/results.txt"
 HM_OUT=""
 
 REQUIRED_TOOLS="git nvim tmux jj lazygit fzf rg fd bat eza zoxide atuin yazi kubectl docker gh chezmoi home-manager node python3 go ruby cargo shellcheck tofu ansible gcloud"
+VERSIONED_TOOLS="python3 node go ruby cargo nvim tmux zig gpg"
 REQUIRED_ALIASES="gg ll ls k kctx kns nvimdiff zshconfig nconfig zshreload standups scratch sshls tmuxconfig preview"
 REQUIRED_FUNCTIONS="gch gcha get-millis is_nvim_term"
 
@@ -182,6 +183,17 @@ check_zsh() {
   while read -r _ name path; do
     if [ "$path" = "-" ]; then res FAIL "tool.$name" "not on PATH"; else res PASS "tool.$name" "$path"; fi
   done < "$TMP/tools"
+
+  # Runtime versions: the major.minor is part of the ID, so a silent switch
+  # (e.g. python3 falling back to the macOS 3.9) makes the old ID disappear,
+  # which compare reports as a regression.
+  local ver out
+  for name in $VERSIONED_TOOLS; do
+    # go/zig use `version`, tmux uses `-V`; take the first form that prints a version.
+    out=$(zsh_i "{ $name --version || $name version || $name -V } 2>/dev/null | grep -m1 -E '[0-9]+\.[0-9]+'")
+    ver=$(printf '%s' "$out" | grep -oE '[0-9]+\.[0-9]+' | head -1)
+    [ -n "$ver" ] && res PASS "toolver.$name.$ver" "$out"
+  done
 }
 
 # ---------------------------------------------------------------- nvim
