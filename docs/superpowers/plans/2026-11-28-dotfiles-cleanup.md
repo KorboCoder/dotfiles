@@ -245,10 +245,10 @@ Each B step:
 
 A regression stops Phase B. The rollback for each step is listed with it.
 
-- [ ] **B1:** `git checkout main && git merge --no-ff cleanup/integration`, then `chezmoi diff` (show it to the user), then `chezmoi apply`. Expected: `chezmoi.verify` PASS. Rollback: `git revert -m1 HEAD && chezmoi apply`.
+- [ ] **B1:** (The live checkout is on `cleanup/integration`.) `git checkout main && git merge --no-ff cleanup/integration`, then `chezmoi diff` (show it to the user), then `chezmoi apply`. Expected: `chezmoi.verify` PASS. Rollback: `git revert -m1 HEAD && chezmoi apply`.
 - [ ] **B2:** `home-manager switch --flake ~/.config/home-manager#$USER`. Expected: `0 regression(s)`. `tool.docker` now resolves to OrbStack. Rollback: `home-manager generations`, then activate the previous generation.
 - [ ] **B3:** Uninstall in the batches from the spec: B3a, then B3b, then B3c if checked. After B3a, every `tool.*` that used to resolve to `/opt/homebrew/bin` must now resolve to `~/.nix-profile/bin` (CHANGED, not REGRESSION). Run `brew autoremove` last and show its list before confirming. Rollback: `brew install <names>`.
-- [ ] **B4:** `nvim --headless "+Lazy! clean" +qa`, then commit `lazy-lock.json` (`cleanup(B4): prune lockfile`). Expected: `compare` shows 0 regressions.
+- [ ] **B4:** `nvim --headless "+Lazy! clean" +qa`, then `chezmoi re-add ~/.config/nvim/lazy-lock.json` (lazy writes the lockfile in $HOME, not in the source), then commit it (`cleanup(B4): prune lockfile`). Expected: `compare` shows 0 regressions.
 - [ ] **B5** (only if checked): follow the spec. Ask once per directory before each `rm -rf`. Before removing anything, confirm `tool.node/python3/go/ruby` resolve under `~/.local/share/mise`.
 - [ ] **Finish:** re-take the baseline (`scripts/check-stability.sh baseline`) so future work starts from the cleaned state. Ask the user before `git push`.
 

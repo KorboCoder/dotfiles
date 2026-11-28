@@ -93,8 +93,8 @@ test -f ~/.work-zshrc && source ~/.work-zshrc # 2> /dev/null
 if command -v kubectl &> /dev/null; then
     # kubectl aliases
     alias k="kubectl"
-    alias kctx="kubectl ctx"
-    alias kns="kubectl ns"
+    alias kctx="kubectx"
+    alias kns="kubens"
     # Load the (cached) kubectl completion code into the current shell
     _cached_completion _kubectl kubectl completion zsh
     case $? in
