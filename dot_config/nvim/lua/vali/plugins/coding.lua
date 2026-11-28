@@ -1,36 +1,5 @@
 --- @type LazyPluginSpec[] | LazyPluginSpec
 return {
-    -- toggle comments
-    {
-        "numToStr/Comment.nvim",
-        opts = {}
-    },
-    -- TODO: another toggle coments plugin, try this might be good
-    {
-        enabled = false,
-        "JoosepAlviste/nvim-ts-context-commentstring",
-        lazy = true
-    },
-    {
-        enabled = false,
-        "echasnovski/mini.comment",
-        event = "VeryLazy",
-        opts = {
-            options = {
-                custom_commentstring = function()
-                    return require("ts_context_commentstring.internal").calculate_commentstring() or vim.bo
-                        .commentstring
-                end,
-            },
-        },
-    },
-    {
-        "folke/ts-comments.nvim",
-        enabled = false,
-        opts = {},
-        event = "VeryLazy",
-        enabled = vim.fn.has("nvim-0.10.0") == 1,
-    },
     {
         "folke/todo-comments.nvim",
         dependencies = { "nvim-lua/plenary.nvim" },
@@ -53,12 +22,6 @@ return {
 			}
         }
     },
-    -- general code refactoring
-    {
-        enabled = false,
-        "ThePrimeagen/refactoring.nvim",
-        opts = {}
-    },
     -- automatically pair stuff
     {
         'windwp/nvim-autopairs',
@@ -76,61 +39,6 @@ return {
             -- cmp.event:on('confirm_done', cmp_autopairs.on_confirm_done())
 
         end,
-    },
-    {
-        "rachartier/tiny-inline-diagnostic.nvim",
-        enabled = false,
-        event = "VeryLazy",
-        priority = 1000,
-        config = function()
-            require('tiny-inline-diagnostic').setup({
-                preset = "powerline",
-                options = {
-                    multilines = {
-                        -- Enable multiline diagnostic messages
-                        enabled = true,
-
-                        -- Always show messages on all lines for multiline diagnostics
-                        always_show = false,
-                    },
-                }
-            })
-            vim.diagnostic.config({ virtual_text = false }) -- Disable default virtual text
-        end,
-        keys = {
-            {
-                "<leader>ld",
-                function() require("tiny-inline-diagnostic").toggle() end,
-                desc = "Toggle Inline Diagnostics",
-            },
-            {
-                "<leader>le",
-                function() 
-                    require("tiny-inline-diagnostic").change_severities({vim.diagnostic.severity.ERROR})
-                end,
-                desc = "Toggle Only Error Diagnostics",
-            },
-            {
-
-                "<leader>lw",
-                function() 
-                    require("tiny-inline-diagnostic").change_severities({vim.diagnostic.severity.WARN})
-                end,
-                desc = "Toggle Only Warning Diagnostics",
-            },
-            {
-                "<leader>la",
-                function() require("tiny-inline-diagnostic").change_severities({
-                    vim.diagnostic.severity.WARN,
-                    vim.diagnostic.severity.ERROR,
-                    vim.diagnostic.severity.INFO,
-                    vim.diagnostic.severity.HINT
-                }) 
-                end,
-
-                desc = "Toggle All Diagnostics",
-            }
-        }
     },
     -- nice diagnosis UI
   --   {
@@ -256,19 +164,6 @@ return {
     },
     -- for handlebars support
     { "mustache/vim-mustache-handlebars" },
-    -- ai code completion
-    {
-        'Exafunction/codeium.vim',
-        enabled = false,
-        event = 'BufEnter',
-        config = function()
-            -- Change '<C-g>' here to any keycode you like.
-            -- vim.keymap.set('i', '<C-g>', function() return vim.fn['codeium#Accept']() end, { expr = true })
-            vim.keymap.set('i', '<C-]>', function() return vim.fn['codeium#CycleCompletions'](1) end, { expr = true })
-            vim.keymap.set('i', '<C-[>', function() return vim.fn['codeium#CycleCompletions'](-1) end, { expr = true })
-            vim.keymap.set('i', '<C-x>', function() return vim.fn['codeium#Clear']() end, { expr = true })
-        end
-    },
     -- better yanking and pasta-ing
     {
         "gbprod/yanky.nvim",
@@ -302,49 +197,6 @@ return {
             { "=p", "<Plug>(YankyPutAfterFilter)", desc = "Put after applying a filter" },
             { "=P", "<Plug>(YankyPutBeforeFilter)", desc = "Put before applying a filter" },
         },
-    },
-    -- run selected snippets
-    {
-        "michaelb/sniprun",
-        enabled = false,
-        build = "sh ./install.sh",
-        -- do 'sh install.sh 1' if you want to force compile locally
-        -- (instead of fetching a binary from the github release). Requires Rust >= 1.65
-
-        config = function()
-            require("sniprun").setup({
-                display = {
-                    "Terminal",
-                    "VirtualText",
-
-
-                },
-            })
-        end,
-        keys = {
-            {  '<leader>cR', '<Plug>SnipRunOperator', mode = {'n'}, silent = true , desc= "SnipRunOperator"},
-            { '<leader>cr', '<Plug>SnipRun', mode = {'n', 'v'}, silent = true , desc= "SnipRun"},
-            { '<leader>cs', '<Plug>SnipClose', mode = {'n', 'v'}, silent = true , desc= "Clear Snips"}
-        }
-
-
-	},
-    -- work with regsiters easier
-    {
-        "tversteeg/registers.nvim",
-        cmd = "Registers",
-        opts = {
-            window = {
-                border = 'double',
-                transparency = 0
-            }
-        },
-        config = true,
-        keys = {
-            { "\"",    mode = { "n", "v" } },
-            { "<C-R>", mode = "i" }
-        },
-        name = "registers",
     },
     {
         'Wansmer/treesj',
@@ -433,43 +285,6 @@ return {
                 implementation = { enabled = true },
             })
         end
-    },
-    {
-        'dnlhc/glance.nvim',
-        enabled = false,
-        cmd = 'Glance',
-        keys = {
-            -- { 'gd', '<cmd>Glance definitions<cr>', desc = 'Glance Definitions' },
-            -- { 'gr', '<cmd>Glance references<cr>', desc = 'Glance References' },
-            -- { 'gm', '<cmd>Glance implementations<cr>', desc = 'Glance Implementations' },
-            -- { 'gy', '<cmd>Glance type_definitions<cr>', desc = 'Glance Type Definitions' },
-        },
-        opts ={
-            height = 30,
-            border = {
-                enable = true, -- Show window borders. Only horizontal borders allowed
-                top_char = '═',
-                bottom_char = '═',
-            },
-            hooks = {
-                before_open = function(results, open, jump, method)
-                    if #results == 1 then
-                        local uri = vim.uri_from_bufnr(0)
-                        local target_uri = results[1].uri or results[1].targetUri
-
-                        if target_uri == uri then
-                            jump(results[1])
-                        else
-                            open(results)
-                        end
-                    else
-                        open(results)
-                    end
-                end,
-
-            }
-
-        },
     },
     {
         "rachartier/tiny-code-action.nvim",

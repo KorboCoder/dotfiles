@@ -51,20 +51,18 @@ local leaderNV = { prefix = "<leader>", mode = { "n", "v" } }
 -- })
 
 -- search operations
-local builtin = require('telescope.builtin')
-
 wk.add({
 	{"<leader>f", group = "Search"},
 	-- {"<leader>ff", builtin.find_files, desc="Files"},
 	-- {"<leader>fF", function() builtin.find_files({ hidden = true }) end, desc="Files (Hidden)"},
 	-- {"<leader>fb", "<cmd>Telescope buffers<cr>", desc="Buffers"},
 	-- { "<leader>fd", "<cmd>Telescope diagnostics<cr>", desc="Diagnostics" },
-	{"<leader>ft", builtin.current_buffer_fuzzy_find, desc='Text'},
-	{ "<leader>fT", "<cmd>Telescope live_grep<cr>", desc='Global Text' },
+	{"<leader>ft", function() Snacks.picker.lines() end, desc='Text'},
+	{ "<leader>fT", function() Snacks.picker.grep() end, desc='Global Text' },
 	-- { "<leader>fh", "<cmd>Telescope help_tags<cr>", desc='Help' },
-	{ "<leader>fm", "<cmd>Telescope man_pages<cr>", desc='Man' },
+	{ "<leader>fm", function() Snacks.picker.man() end, desc='Man' },
 	-- { "<leader>fr", "<cmd>Telescope registers<cr>", desc="Registers" },
-	{ "<leader>fk", "<cmd>Telescope keymaps<cr>", desc="Keymaps" },
+	{ "<leader>fk", function() Snacks.picker.keymaps() end, desc="Keymaps" },
 	-- { "<leader>fc", "<cmd>Telescope commands<cr>", desc="Commands" },
 	-- { "<leader>fC", "<cmd>Telescope command_history<cr>", desc="Command History" },
 	-- { "<leader>fn", "<cmd>Noice telescope<cr>", desc="Notif History" },
@@ -177,69 +175,109 @@ vim.keymap.set('i', '<M-BS>', '<C-w>', { noremap = true })
 
 
 -- Reference for following: https://github.com/nvim-lua/kickstart.nvim
--- treesitter
-require('nvim-treesitter.configs').setup {
-    -- Add languages to be installed here that you want installed for treesitter
-    ensure_installed = { 'c', 'cpp', 'go', 'lua', 'python', 'rust', 'tsx', 'typescript', 'vimdoc', 'vim', 'comment',
-        'jsdoc', 'c_sharp' },
+-- treesitter (see lua/vali/plugins/treesitter.lua for why this is version-guarded)
+if vim.fn.has('nvim-0.12') == 0 then
+    require('nvim-treesitter.configs').setup {
+        -- Add languages to be installed here that you want installed for treesitter
+        ensure_installed = { 'c', 'cpp', 'go', 'lua', 'python', 'rust', 'tsx', 'typescript', 'vimdoc', 'vim', 'comment',
+            'jsdoc', 'c_sharp' },
 
-    -- Autoinstall languages that are not installed. Defaults to false (but you can change for yourself!)
-    auto_install = true,
+        -- Autoinstall languages that are not installed. Defaults to false (but you can change for yourself!)
+        auto_install = true,
 
-    highlight = { enable = true },
-    indent = { enable = true },
-    incremental_selection = {
-        enable = true,
-        keymaps = {
-            init_selection = '<c-space>',
-            node_incremental = '<c-space>',
-            scope_incremental = '<c-s>', -- TODO: Check on what this does
-            node_decremental = '<M-space>',
-        },
-    },
-    textobjects = {
-        select = {
+        highlight = { enable = true },
+        indent = { enable = true },
+        incremental_selection = {
             enable = true,
             keymaps = {
-                -- You can use the capture groups defined in textobjects.scm
-                ['aa'] = '@parameter.outer',
-                ['ia'] = '@parameter.inner',
-                ['af'] = '@function.outer',
-                ['if'] = '@function.inner',
-                ['ac'] = '@class.outer',
-                ['ic'] = '@class.inner',
-            }, -- Automatically jump forward to textobj, similar to targets.vim
-            lookahead = true,
-        },
-        move = {
-            enable = true,
-            set_jumps = true, -- whether to set jumps in the jumplist
-            goto_next_start = {
-                [']m'] = '@function.outer',
-                -- [']]'] = '@class.outer',
-            },
-            goto_next_end = {
-                [']M'] = '@function.outer',
-                -- [']['] = '@class.outer',
-            },
-            goto_previous_start = {
-                ['[m'] = '@function.outer',
-                -- ['[['] = '@class.outer',
-            },
-            goto_previous_end = {
-                ['[M'] = '@function.outer',
-                -- ['[]'] = '@class.outer',
+                init_selection = '<c-space>',
+                node_incremental = '<c-space>',
+                scope_incremental = '<c-s>', -- TODO: Check on what this does
+                node_decremental = '<M-space>',
             },
         },
-        -- swap = {
-        --     enable = true,
-        --     swap_next = {
-        --         ['<leader>a'] = '@parameter.inner',
-        --     },
-        --     swap_previous = {
-        --         ['<leader>A'] = '@parameter.inner',
-        --     },
-        -- },
-    },
-}
+        textobjects = {
+            select = {
+                enable = true,
+                keymaps = {
+                    -- You can use the capture groups defined in textobjects.scm
+                    ['aa'] = '@parameter.outer',
+                    ['ia'] = '@parameter.inner',
+                    ['af'] = '@function.outer',
+                    ['if'] = '@function.inner',
+                    ['ac'] = '@class.outer',
+                    ['ic'] = '@class.inner',
+                }, -- Automatically jump forward to textobj, similar to targets.vim
+                lookahead = true,
+            },
+            move = {
+                enable = true,
+                set_jumps = true, -- whether to set jumps in the jumplist
+                goto_next_start = {
+                    [']m'] = '@function.outer',
+                    -- [']]'] = '@class.outer',
+                },
+                goto_next_end = {
+                    [']M'] = '@function.outer',
+                    -- [']['] = '@class.outer',
+                },
+                goto_previous_start = {
+                    ['[m'] = '@function.outer',
+                    -- ['[['] = '@class.outer',
+                },
+                goto_previous_end = {
+                    ['[M'] = '@function.outer',
+                    -- ['[]'] = '@class.outer',
+                },
+            },
+            -- swap = {
+            --     enable = true,
+            --     swap_next = {
+            --         ['<leader>a'] = '@parameter.inner',
+            --     },
+            --     swap_previous = {
+            --         ['<leader>A'] = '@parameter.inner',
+            --     },
+            -- },
+        },
+    }
+else
+    -- main branch (0.12+): highlight/indent/textobjects are no longer
+    -- configured through `nvim-treesitter.configs` (that module is gone).
+    -- NOTE: incremental_selection (<c-space>/<c-s>/<M-space> above) has no
+    -- replacement on `main` -- the module was dropped upstream. Look for a
+    -- community alternative once you're actually on 0.12 if you rely on it.
+    vim.api.nvim_create_autocmd('FileType', {
+        pattern = '*',
+        callback = function(ev)
+            local ok = pcall(vim.treesitter.start, ev.buf)
+            if ok then
+                vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            end
+        end,
+    })
+
+    require('nvim-treesitter-textobjects').setup {
+        select = { lookahead = true },
+        move = { set_jumps = true },
+    }
+
+    local select = require('nvim-treesitter-textobjects.select')
+    local select_keymaps = {
+        aa = '@parameter.outer', ia = '@parameter.inner',
+        af = '@function.outer', ['if'] = '@function.inner',
+        ac = '@class.outer', ic = '@class.inner',
+    }
+    for lhs, textobject in pairs(select_keymaps) do
+        vim.keymap.set({ 'x', 'o' }, lhs, function()
+            select.select_textobject(textobject, 'textobjects')
+        end)
+    end
+
+    local move = require('nvim-treesitter-textobjects.move')
+    vim.keymap.set({ 'n', 'x', 'o' }, ']m', function() move.goto_next_start('@function.outer', 'textobjects') end)
+    vim.keymap.set({ 'n', 'x', 'o' }, ']M', function() move.goto_next_end('@function.outer', 'textobjects') end)
+    vim.keymap.set({ 'n', 'x', 'o' }, '[m', function() move.goto_previous_start('@function.outer', 'textobjects') end)
+    vim.keymap.set({ 'n', 'x', 'o' }, '[M', function() move.goto_previous_end('@function.outer', 'textobjects') end)
+end
 

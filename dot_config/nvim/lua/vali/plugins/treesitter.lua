@@ -41,10 +41,6 @@ if vim.fn.has('nvim-0.12') == 1 then
                 }
             end,
         },
-        {
-            enabled = false,
-            "nvim-treesitter/playground",
-        },
     }
 end
 
@@ -64,9 +60,5 @@ return {
             -- out to the `tree-sitter` CLI -- set $CC/$CXX instead if needed).
             require('nvim-treesitter.install').compilers = { 'clang++' }
         end,
-    },
-    {
-        enabled = false,
-        "nvim-treesitter/playground",
     },
 }

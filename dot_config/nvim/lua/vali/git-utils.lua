@@ -55,7 +55,7 @@ local function project_root_dir()
     vim.o.shell = 'bash'
   end
 
-  local cwd = vim.loop.cwd()
+  local cwd = vim.uv.cwd()
   local root = get_root(cwd)
   if root == nil then
     vim.o.shell = oldshell

@@ -1,0 +1,6 @@
+docs
+docs/**
+scripts
+scripts/**
+.config/github-copilot
+.config/github-copilot/**

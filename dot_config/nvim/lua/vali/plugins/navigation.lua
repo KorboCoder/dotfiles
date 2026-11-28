@@ -43,56 +43,6 @@ return {
         dependencies = { "stevearc/oil.nvim" },
         opts = {}
     },
-    -- jump between files
-    {
-        "theprimeagen/harpoon",
-		enabled = false,
-        keys = {
-
-        },
-        init = function()
-            -- harpoon
-            local mark = require("harpoon.mark")
-            local ui = require("harpoon.ui")
-
-            vim.keymap.set("n", "<leader>ha", mark.add_file)
-            vim.keymap.set("n", "<C-e>", ui.toggle_quick_menu)
-
-            vim.keymap.set("n", "<leader>hh", function() ui.nav_file(1) end)
-            vim.keymap.set("n", "<leader>hj", function() ui.nav_file(2) end)
-            vim.keymap.set("n", "<leader>hk", function() ui.nav_file(3) end)
-            vim.keymap.set("n", "<leader>hl", function() ui.nav_file(4) end)
-        end
-    },
-    {
-        "cbochs/portal.nvim",
-        enabled = false,
-        -- Optional dependencies
-        dependencies = {
-            "cbochs/grapple.nvim",
-            -- "ThePrimeagen/harpoon"
-        },
-        init = function()
-            -- vim.keymap.set("n", "<leader>M", function() require("portal.builtin").grapple.tunnel() end )
-            vim.keymap.set("n", "<C-M-o>", "<cmd>Portal jumplist backward<cr>")
-            vim.keymap.set("n", "<C-M-i>", "<cmd>Portal jumplist forward<cr>")
-            -- vim.keymap.set("n", "[[q", "<cmd>Portal quickfix backward<cr>")
-            -- vim.keymap.set("n", "]]q", "<cmd>Portal quickfix forward<cr>")
-            -- vim.keymap.set("n", "[[c", "<cmd>Portal changelist backward<cr>")
-            -- vim.keymap.set("n", "]]c", "<cmd>Portal changelist forward<cr>")
-        end,
-        config = function()
-            require('portal').setup({
-                -- labels = { '1', '2', '3', '4' },
-                window_options = {
-                    relative = "cursor",
-                    col = 10,
-                    height = 10
-                }
-            })
-            vim.api.nvim_set_hl(0, "PortalLabel", { link = "CurSearch", default = true })
-        end
-    },
     {
         "folke/flash.nvim",
         event = "VeryLazy",

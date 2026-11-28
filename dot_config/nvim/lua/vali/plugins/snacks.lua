@@ -8,7 +8,7 @@ return {
         dashboard = { enabled = false },
         explorer = { enabled = false },
         indent = { enabled = false },
-        input = { enabled = false },
+        input = { enabled = true },
         notifier = {
             enabled = true,
             top_down =false,

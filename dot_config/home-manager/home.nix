@@ -37,14 +37,12 @@ in{
 
         # You can also split up your configuration and import pieces of it here:
         # ./nvim.nix
+        ./modules/cli.nix
         ./modules/docker.nix
         ./modules/git.nix
         ./modules/jj.nix
         ./modules/macos.nix
         ./modules/shell.nix
-
-        # ./zsh-autocomplete.nix
-        # ./zsh-autosuggestions.nix
     ];
 
 

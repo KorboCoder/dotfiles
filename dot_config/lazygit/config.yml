@@ -2,9 +2,11 @@ os:
   editPreset: 'nvim'
 notARepository: 'quit'
 git:
-  paging:
-    colorArg: always
-  #   pager: delta --dark --paging=never
+  diffRenderers:
+    - type: rawGit
+      colorArg: always
+      # for delta: drop `type: rawGit` (stdinFilter is the default) and set
+      # command: delta --dark --paging=never
   commitPrefix:
     - pattern: "^\\w+\\/(\\w+-\\w+).*"
       replace: '[$1] '

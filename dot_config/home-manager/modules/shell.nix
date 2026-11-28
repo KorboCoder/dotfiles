@@ -1,4 +1,4 @@
-{ pkgs, pkgs-unstable, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 {
     home.packages = with pkgs; [
@@ -21,17 +21,13 @@
         bat-extras.core
 
         # migrate settings from neofetch to fastfetch
-        neofetch
         fastfetch
 
         fzf
         zsh-fzf-tab
 
-        zsh-autocomplete
-        zsh-autosuggestions
         zsh-powerlevel10k
         zsh-completions
-        zsh-syntax-highlighting
         nix-zsh-completions
 
         delta
@@ -56,7 +52,9 @@
     # shell setup
     programs.zsh = {
         enable = true;
-        dotDir = ".config/zsh";
+        dotDir = "${config.xdg.configHome}/zsh";
+        # HM 26.05 moved the default to ${dotDir}/.zsh_history; keep the real history file.
+        history.path = "${config.home.homeDirectory}/.zsh_history";
         enableCompletion  = true;
         autosuggestion = {
             enable = true;
@@ -154,9 +152,8 @@ export FZF_DEFAULT_OPTS="--bind='ctrl-o:execute(code {})+abort' \
 --color=fg:#cad3f5,header:#ed8796,info:#c6a0f6,pointer:#f4dbd6 \
 --color=marker:#f4dbd6,fg+:#cad3f5,prompt:#c6a0f6,hl+:#ed8796"
         export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=8,underline"
-        export FPATH="$NIX_PREFIX/share/zsh-completions:$FPATH"
-        export ZSH_AUTOSUGGEST_STRATEGY=(completion history)
         export NIX_PREFIX="$HOME/.nix-profile"
+        export ZSH_AUTOSUGGEST_STRATEGY=(completion history)
         export XDG_CONFIG_HOME="$HOME/.config"
             [[ -f "$HOME/.zshrc" ]] && source "$HOME/.zshrc"
 

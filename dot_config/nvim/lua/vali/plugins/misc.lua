@@ -13,7 +13,7 @@ return {
         build = "cd app && npm install",
         ft = "markdown",
         lazy = true,
-        keys = { { "gm", "<cmd>MarkdownPreviewToggle<cr>", desc = "Markdown Preview" } },
+        keys = { { "gm", "<cmd>MarkdownPreviewToggle<cr>", ft = "markdown", desc = "Markdown Preview" } },
         config = function()
             vim.g.mkdp_auto_close = true
             vim.g.mkdp_open_to_the_world = false
@@ -28,18 +28,6 @@ return {
     {
         'akinsho/toggleterm.nvim',
         version = "*",
-    },
-    -- undo history management
-    {
-        enabled = false,
-        "mbbill/undotree",
-        keys = {
-            { "<leader>u", vim.cmd.UndotreeToggle, desc = 'Undo Tree' }
-        },
-        init = function()
-            -- focus on undotree after we opened
-            vim.g.undotree_SetFocusWhenToggle = 1;
-        end
     },
     -- session management by folke
     {
@@ -64,17 +52,6 @@ return {
         init = function()
             vim.g.vimtex_compiler_method = 'latexmk'
             vim.g.vimtex_view_method = 'skim'
-        end
-    },
-    -- project management
-    {
-        "ahmedkhalf/project.nvim",
-        enabled = false,
-        config = function()
-            require("project_nvim").setup({
-                patterns = { "*.sln", ".git", "_darcs", ".hg", ".bzr", ".svn", "Makefile", "package.json",
-                    "lazy-lock.json" },
-            })
         end
     },
     {
